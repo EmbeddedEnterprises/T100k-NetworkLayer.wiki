@@ -80,3 +80,8 @@ The mapping from packet bytes to output data can be found detailed in the follow
 | 14       | B3           | B3           | B3          | B3          | B3          | B3          | ...         |             |             |
 | 15       | B4           | B4           | B4          | B4          | B4          | B4          | B4          | ...         |             |
 where R0 is the least significant bit and R4 the most significant bit of the 'red' channel. 
+
+Each packet maps directly to 64 LEDs in the chain, so 16 packets are exactly the 1024 LEDs mentioned in the datasheet of the controllers.
+After those 16 packets are sent to the controller, the software needs to send a continuation packet, which is answered by the controller if the previously sent packages were understood correctly. If this packet isn't received it means either the controller is offline or not responding (i.e. the firmware hangs) or the controller couldn't understand the packets sent by the user. After receiving the response the software needs to send a start packet to tell the controller that the received data should be written to the output ports.
+
+For additional information/data there is packet capture included in the main repository.
